@@ -1,0 +1,70 @@
+INSTRUMENT PRO 2.2.0 — GROUP REVIEW & TEST REPORT
+Date: 2026-12-17
+Base branch: 2.1.0 (preserves the 2.0.x Level/Displacer lineage)
+
+PROJECT PURPOSE
+Field-first engineering toolkit. Primary user: field instrumentation technician; secondary: calibration workshop; tertiary: control/system staff. Not an educational courseware product.
+
+IMPLEMENTED IN 2.2.0
+A — Critical engineering corrections
+- DP Flow Qmax unit is independent from output unit.
+- Volumetric/mass flow conversion uses explicit density and rejects missing/non-positive density for cross-dimensional conversion.
+- Pressure reference conversion distinguishes Gauge, Absolute and Vacuum magnitude; negative Gauge pressure is supported in Gauge-to-Absolute conversion.
+- Pressure unit conversions use one canonical Pa factor map; kPa is the default display unit.
+- DP Level pressure-unit conversion covers every selectable pressure unit.
+- Calibration point editor displays Expected values in mA, V or EU consistently with the calculation and saved record.
+- DP Level and Interface midpoint cases and Displacer water-equivalence/workshop buoyancy calculations were tested.
+
+B — Field-module improvements
+- Pressure includes a 5-point transmitter test table with separate As-found and As-left readings, error and tolerance assessment.
+- Pressure includes 3-valve / 5-valve manifold identification schematics. They are component-identification diagrams, not operating sequences.
+- RTD calculator includes an explicit lead-resistance model: 2-wire round-trip resistance, 3-wire residual mismatch approximation, and ideal 4-wire compensation.
+- PLC fault thresholds are configurable; Raw diagnostics use configured Raw Min/Max.
+- Field inputs with likely ambiguity have contextual ? popups.
+
+C — Removal / consolidation
+- Removed Control Valve and educational notes from the active home menu because the current Control Valve tool was only a Cv/Kv converter and the notes page was not a field engineering tool.
+- Removed duplicate shunt/loop-budget panel from Signal; the electrical module remains the home for shunt and loop voltage budget.
+- Removed duplicate temperature conversion from Unit Converter; Temperature remains the owner of temperature conversion.
+- Removed linear-slope thermocouple calculator because it was not suitable for actual engineering use without standard reference tables.
+- Dashboard groups Field tools first, then Workshop/System tools.
+
+D — QA and presentation
+- Improved mobile spacing, touch-target heights, focus visibility and section hierarchy.
+- Updated Signal schematic to avoid implying a fixed 250-ohm AI burden.
+- Added Pressure manifold schematic and contextual parameter help.
+- JavaScript syntax: PASS.
+- Targeted calculation/markup tests: 45 PASS checks.
+- Generated module markup parsed successfully with the installed HTML parser.
+- Service worker syntax and ZIP integrity: PASS.
+- Full browser automation could not be completed: the environment blocked Chromium navigation (ERR_BLOCKED_BY_ADMINISTRATOR). Therefore no claim of full cross-browser UI testing is made.
+
+REVIEW PANEL (ROLE-BASED, SIMULATED)
+1. Field instrumentation technician: approve field-first menu, contextual help and reduced duplicate tools; requests more live loop diagnostics and practical connection checks.
+2. Calibration workshop specialist: approves unit-consistent expected values and pressure As-found/As-left; requests reference-standard serial/certificate, traceability, signatures and PDF report in a later release.
+3. Instrumentation engineer: DP Level/Interface and Displacer foundations are retained; all models still require manufacturer/site validation before being treated as final design calculations.
+4. Senior control systems engineer: configurable PLC thresholds and Raw range improve scaling diagnostics; card-specific presets must remain manual-verified.
+5. System technician: pressure manifold component identification is useful, but no valve operating sequence is prescribed; site safety procedures remain controlling.
+6. Software engineer: single-file architecture remains a maintainability risk; modularization and automated regression suite remain open work.
+7. UI/UX reviewer: field-first hierarchy, reduced duplicate panels, larger input targets and contextual help improve usability; browser/device review remains outstanding.
+8. Performance/QA reviewer: local calculations are lightweight; no benchmark or full browser regression run was possible in this environment.
+
+OPEN ENGINEERING LIMITATIONS — DO NOT OVERSTATE
+- DP Flow remains Q/Qmax = sqrt(DP/DPmax), not ISO 5167 primary-element sizing. No beta ratio, discharge coefficient, Reynolds correction, gas/steam expansibility or operating P/T compensation.
+- Pressure module is improved but is not yet a complete vendor-independent field commissioning/calibration workflow. Remote seal/capillary thermal effects and all manifold installation variants are not modeled.
+- Pressure 5-point wizard maps pressure range to 4–20 mA; it is a field calculation aid, not a certified calibration certificate. Tolerance is user-supplied.
+- RTD 3-wire mismatch is a simplified residual-error model; actual bridge/card topology must be checked. Thermocouple calculator has been removed pending NIST/IEC tables and cold-junction handling.
+- Displacer water equivalence assumes constant displaced volume per unit active length. Non-uniform displacement requires manufacturer volume-vs-immersion data.
+- Workshop cylinder geometry is an approximation for constant-diameter cylinders; irregular displacer bodies require measured/manufacturer volume.
+- DP Level/Interface simplified models omit several vendor-specific details, vapor density, capillary temperature/length effects and complex impulse-line profiles.
+- Other Level technologies are not all full engineering design tools; their limitations are shown in module notes.
+- Calibration Record Book remains browser-local; no central sync, traceability workflow or signed PDF certificate.
+- Tank volume is geometry-based, not a certified strapping table.
+- No full browser, mobile-device, offline-install or physical field validation was performed.
+
+RECOMMENDED NEXT WORK
+1. Complete Pressure field workflow and validate with real instrument examples/datasheets.
+2. Validate Level/Displacer across manufacturer-specific examples and publish test cases.
+3. Build proper Flow primary-element sizing and operating-condition compensation.
+4. Upgrade Calibration Record Book with As-found/As-left, standard traceability, serials, signatures and PDF.
+5. Split source into modules and establish automated regression tests.
